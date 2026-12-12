@@ -200,14 +200,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="open-the-container" class="level2">
 <h2 class="anchored" data-anchor-id="open-the-container">Open the container</h2>
-<p>Reopen the folder in a Dev Container or create a Codespace. The template selects the <a href="https://miguelrodo.github.io/devcontainers/">production R and Bioconductor image</a> and includes the Quarto and PDF extensions. The image provides renv-cache, so the template needs no separate feature installation.</p>
+<p>Reopen the folder in a Dev Container or create a Codespace. The template pins the <a href="https://miguelrodo.github.io/devcontainers/">production R and Bioconductor image</a> at <code>v1.17.0</code> and includes the Quarto and PDF extensions. The image provides renv-cache 1.18.1. If you change the image tag in an existing project, rebuild the container. Keep only one copy of the feature.</p>
 <p>Check the runtime in a terminal inside the container.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'print(R.version.string); print(.libPaths())'</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">setupmjr</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="use-the-r-console" class="level2">
 <h2 class="anchored" data-anchor-id="use-the-r-console">Use the R console</h2>
-<p>Run <code>arf</code> in the container terminal. The template selects arf for the VS Code R extension when installed and enables bracketed paste for sending multiline code. Run <code>Rscript</code> for non-interactive scripts. File linting with lintr is optional and independent of the console. See <a href="https://miguelrodo.github.io/setupmjr/r.html">R setup</a>.</p>
+<p>When the container is created, <code>setupmjr r</code> configures arf for the container user. Run <code>arf config check</code> to verify the settings, then <code>arf</code> to start R. The template selects arf for the VS Code R extension when installed and enables bracketed paste for sending multiline code. Run <code>Rscript</code> for non-interactive scripts. File linting with lintr is optional and independent of the console. See <a href="https://miguelrodo.github.io/setupmjr/r.html">R setup</a>.</p>
 </section>
 <section id="restore-or-initialise" class="level2">
 <h2 class="anchored" data-anchor-id="restore-or-initialise">Restore or initialise</h2>

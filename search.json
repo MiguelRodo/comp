@@ -18,14 +18,14 @@
     "href": "index.html#open-the-container",
     "title": "Start an R research project",
     "section": "Open the container",
-    "text": "Open the container\nReopen the folder in a Dev Container or create a Codespace. The template selects the production R and Bioconductor image and includes the Quarto and PDF extensions. The image provides renv-cache, so the template needs no separate feature installation.\nCheck the runtime in a terminal inside the container.\nRscript -e 'print(R.version.string); print(.libPaths())'\nsetupmjr --version"
+    "text": "Open the container\nReopen the folder in a Dev Container or create a Codespace. The template pins the production R and Bioconductor image at v1.17.0 and includes the Quarto and PDF extensions. The image provides renv-cache 1.18.1. If you change the image tag in an existing project, rebuild the container. Keep only one copy of the feature.\nCheck the runtime in a terminal inside the container.\nRscript -e 'print(R.version.string); print(.libPaths())'\nsetupmjr --version"
   },
   {
     "objectID": "index.html#use-the-r-console",
     "href": "index.html#use-the-r-console",
     "title": "Start an R research project",
     "section": "Use the R console",
-    "text": "Use the R console\nRun arf in the container terminal. The template selects arf for the VS Code R extension when installed and enables bracketed paste for sending multiline code. Run Rscript for non-interactive scripts. File linting with lintr is optional and independent of the console. See R setup."
+    "text": "Use the R console\nWhen the container is created, setupmjr r configures arf for the container user. Run arf config check to verify the settings, then arf to start R. The template selects arf for the VS Code R extension when installed and enables bracketed paste for sending multiline code. Run Rscript for non-interactive scripts. File linting with lintr is optional and independent of the console. See R setup."
   },
   {
     "objectID": "index.html#restore-or-initialise",
