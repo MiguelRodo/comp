@@ -59,10 +59,11 @@ This repo supports easy setup of a multi-repository workspace on Linux, macOS or
 ### R development container
 
 Open the project in a Dev Container or Codespace. [The configuration](.devcontainer/devcontainer.json)
-adds [renv-cache 1.18.0](https://github.com/MiguelRodo/DevContainerFeatures/tree/f62798f/src/renv-cache)
-to `ghcr.io/miguelrodo/devcontainers-main:v1.13.1`. The template builds without a
-project lockfile. Opening or reconnecting leaves package installation and updates
-under your control.
+selects the [production image](https://github.com/MiguelRodo/devcontainers/tree/main)
+`ghcr.io/miguelrodo/devcontainers-main:v1.16.0` with R 4.6.2, Bioconductor 3.24
+and [renv-cache 1.18.0](https://github.com/MiguelRodo/DevContainerFeatures/tree/f62798f/src/renv-cache).
+The feature is already installed in the image. Opening or reconnecting leaves
+project package installation and updates under your control.
 
 #### Restore a project
 
@@ -80,9 +81,10 @@ files and a lockfile.
 
 #### Rebuilds and offline use
 
-The template has no project packages selected. To bake dependencies into the
-image, set the feature's `repositories` option (for example, `"owner/repo@branch"`)
-and rebuild. Check that the build fetched the intended lockfile.
+The baked cache includes a small verification fixture. For offline use, build
+a project image with the intended lockfile and its exact renv version. When
+using the renv-cache feature's `repositories` option, start from a base without
+the feature and check that the build fetched the intended lockfile.
 
 The writable library, cache, state and sandbox under `/renv/runtime` last for the
 life of the container. To keep them across rebuilds, mount private storage there
