@@ -1,0 +1,43 @@
+---
+title: "Start an R research project"
+---
+
+**comp** gives an R project a Dev Container configuration and a workspace for related repositories. You can adopt either part independently.
+
+## Start a project
+
+[Open comp on GitHub](https://github.com/MiguelRodo/comp) to review the template. To copy only its Dev Container configuration into a project with no existing `.devcontainer` directory, run this from the project root.
+
+```bash
+setupmjr repo devcontainer --repo MiguelRodo/comp@main
+```
+
+If you already have a configuration, [compare the template](https://github.com/MiguelRodo/comp/blob/main/.devcontainer/devcontainer.json) and merge the settings you need. Keep local changes and review the resulting diff before committing.
+
+## Open the container
+
+Reopen the folder in a Dev Container or create a Codespace. The template selects the [production R and Bioconductor image](https://miguelrodo.github.io/devcontainers/) and includes the Quarto and PDF extensions. The image provides renv-cache, so the template needs no separate feature installation.
+
+Check the runtime in a terminal inside the container.
+
+```sh
+Rscript -e 'print(R.version.string); print(.libPaths())'
+setupmjr --version
+```
+
+## Restore or initialise
+
+For an existing project, select the intended profile and check for its lock before restoring.
+
+```sh
+Rscript -e 'stopifnot(file.exists(renv::paths$lockfile(project = getwd())))' &&
+  renv-cache-restore --restore
+```
+
+For a new project, run `renv-cache-init` only when you want to create activation files and a lockfile. Review those files before committing. Opening the editor does not request package updates.
+
+## Work with related repositories
+
+In a full copy of comp, list related repositories in `repos.list`, one per line. Append `@branch` to select a branch. Use `repos clone --help` to check the destination and options before cloning. Open `entire-project.code-workspace` in VS Code and add the folders you want to edit together.
+
+See [setupmjr repository commands](https://miguelrodo.github.io/setupmjr/repo.html) and [cache persistence across rebuilds](https://miguelrodo.github.io/devcontainers/#keep-the-runtime-writable).

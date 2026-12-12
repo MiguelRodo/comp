@@ -1,5 +1,7 @@
 # README
 
+[Read the comp guide](https://miguelrodo.github.io/comp/).
+
 This repository provides infastructure for the project to _[Briefly describe the aims and context of the analysis or research project here.]_
 
 See [Workspace setup](#workspace-setup) for details on how to set up a [multi-repository R-based development environment](#multi-repository-workflow) and a [containerised development environment](#r-development-container) for this project.
