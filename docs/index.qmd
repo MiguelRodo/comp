@@ -16,7 +16,7 @@ If you already have a configuration, [compare the template](https://github.com/M
 
 ## Open the container
 
-Reopen the folder in a Dev Container or create a Codespace. The template pins the [production R and Bioconductor image](https://miguelrodo.github.io/devcontainers/) at `v1.17.0` and includes the Quarto and PDF extensions. The image provides renv-cache 1.18.1. If you change the image tag in an existing project, rebuild the container. Keep only one copy of the feature.
+Reopen the folder in a Dev Container or create a Codespace. The template pins the [production R and Bioconductor image](https://miguelrodo.github.io/devcontainers/) at `v1.18.0` and includes the Quarto and PDF extensions. The image provides renv-cache 1.18.1. If you change the image tag in an existing project, rebuild the container. Keep only one copy of the feature.
 
 Check the runtime in a terminal inside the container.
 
@@ -27,7 +27,7 @@ setupmjr --version
 
 ## Use the R console
 
-When the container is created, `setupmjr r` configures arf for the container user. Run `arf config check` to verify the settings, then `arf` to start R. The template selects arf for the VS Code R extension when installed and enables bracketed paste for sending multiline code. Run `Rscript` for non-interactive scripts. File linting with lintr is optional and independent of the console. See [R setup](https://miguelrodo.github.io/setupmjr/r.html).
+When the container is created, `setupmjr r` configures arf and creates `~/.lintr` if absent. Run `arf config check` to verify the settings, then `arf` to start R. The template selects arf for the VS Code R extension when installed and enables bracketed paste for sending multiline code. Run `Rscript` for non-interactive scripts. To lint files, install the lintr package in your R environment. A project-specific `.lintr` takes precedence over the home settings. See [R setup](https://miguelrodo.github.io/setupmjr/r.html).
 
 ## Restore or initialise
 
