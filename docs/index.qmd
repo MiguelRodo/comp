@@ -25,6 +25,10 @@ Rscript -e 'print(R.version.string); print(.libPaths())'
 setupmjr --version
 ```
 
+## Use the R console
+
+Run `arf` in the container terminal. The template selects arf for the VS Code R extension when installed and enables bracketed paste for sending multiline code. Run `Rscript` for non-interactive scripts. File linting with lintr is optional and independent of the console. See [R setup](https://miguelrodo.github.io/setupmjr/r.html).
+
 ## Restore or initialise
 
 For an existing project, select the intended profile and check for its lock before restoring.

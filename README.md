@@ -97,13 +97,17 @@ Before relying on offline use, disable networking and restore the actual project
 lockfile into a fresh library. Check the exact renv version and load a required
 package in R. Start R again and repeat the checks to verify the cached links.
 
-#### Dotfiles
+#### R console
 
-If running within a container, then typically additional configuration is convenient.
-For example, `radian` on Linux works poorly unless the option `auto_match` is set to `false`.
+Run `arf` in a container terminal. For users of the VS Code R extension,
+the template selects arf and enables bracketed paste. The image already
+includes arf. [R setup](https://miguelrodo.github.io/setupmjr/r.html)
+covers optional settings and file linting.
 
-A convenient way to say this is up is to use the `SATVILab/dotfiles` repository.
-After opening this repository in a container, run the following command:
+#### Optional dotfiles
+
+Review the [SATVILab dotfiles](https://github.com/SATVILab/dotfiles) before
+applying additional personal settings inside the container.
 
 ```bash
 git clone https://github.com/SATVILab/dotfiles.git "$HOME"/dotfiles
