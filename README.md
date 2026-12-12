@@ -62,7 +62,7 @@ This repo supports easy setup of a multi-repository workspace on Linux, macOS or
 
 Open the project in a Dev Container or Codespace. [The configuration](.devcontainer/devcontainer.json)
 selects the [production image](https://github.com/MiguelRodo/devcontainers/tree/main)
-`ghcr.io/miguelrodo/devcontainers-main:v1.17.0` with R 4.6.2, Bioconductor 3.24
+`ghcr.io/miguelrodo/devcontainers-main:v1.18.0` with R 4.6.2, Bioconductor 3.24
 and [renv-cache 1.18.1](https://github.com/MiguelRodo/DevContainerFeatures/tree/7876524/src/renv-cache).
 The feature is already installed in the image. Opening or reconnecting leaves
 project package installation and updates under your control.
@@ -101,9 +101,9 @@ package in R. Start R again and repeat the checks to verify the cached links.
 
 Run `arf` in a container terminal. For users of the VS Code R extension,
 the template selects arf and enables bracketed paste. On creation, the image runs
-`setupmjr r` to configure arf for the container user. Run `arf config check`
+`setupmjr r` to configure arf and create `~/.lintr` if absent. Run `arf config check`
 to verify the settings. [R setup](https://miguelrodo.github.io/setupmjr/r.html)
-covers optional settings and file linting.
+covers lint rules and how to override them.
 
 #### Optional dotfiles
 
