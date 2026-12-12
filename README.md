@@ -58,39 +58,40 @@ This repo supports easy setup of a multi-repository workspace on Linux, macOS or
 
 ### R development container
 
-A ready-to-use devcontainer config is provided under `.devcontainer/devcontainer.json`.
+Open the project in a Dev Container or Codespace. [The configuration](.devcontainer/devcontainer.json)
+adds [renv-cache 1.18.0](https://github.com/MiguelRodo/DevContainerFeatures/tree/f62798f/src/renv-cache)
+to `ghcr.io/miguelrodo/devcontainers-main:v1.13.1`. The template builds without a
+project lockfile. Opening or reconnecting leaves package installation and updates
+under your control.
 
-#### Base image
+#### Restore a project
 
-* By default, the Dockerfile starts with
+From the project root, select the intended renv profile, then check its lockfile
+before restoring. A missing lockfile can otherwise produce a successful exit
+without restoring anything.
 
-  ```dockerfile
-  FROM bioconductor/bioconductor_docker:RELEASE_3_20
-  ```
+```sh
+Rscript -e 'p <- renv::paths$lockfile(project = getwd()); print(p); stopifnot(file.exists(p))' &&
+  renv-cache-restore --restore
+```
 
-  which gives you pre-built Bioconductor binaries.
-* To pick another Bioconductor release, change that `FROM` line (e.g. `RELEASE_3_19` instead of `RELEASE_3_20`).
-* To use a non-Bioconductor base (e.g. `rocker/r-verse:4.4`), update the same `FROM` line accordingly.
+For a new project, run `renv-cache-init` only when you want to create activation
+files and a lockfile.
 
-#### Features
+#### Rebuilds and offline use
 
-The devcontainer includes:
+The template has no project packages selected. To bake dependencies into the
+image, set the feature's `repositories` option (for example, `"owner/repo@branch"`)
+and rebuild. Check that the build fetched the intended lockfile.
 
-* **Quarto** (with TinyTeX)
-* Common Ubuntu packages for R/data science
-* **radian**, a modern R console
-* A **repos** feature to clone repos specified in `repos.list`. Important primarily for GitHub Codespaces, as it overrides default `Codespaces` Git authentication. Ensure that the environment variable `GH_TOKEN` is available as a Codespaces secret, and that it has permissions to clone the specified repositories.
-* A **config-r** feature that pre-installs packages from any `.devcontainer/renv/<dir>/renv.lock` into the global cache for faster container starts once built. Multiple `<dir>`s can be specified to install packages from multiple lockfiles.
+The writable library, cache, state and sandbox under `/renv/runtime` last for the
+life of the container. To keep them across rebuilds, mount private storage there
+that the development user can write to. Keep the baked `/renv/cache` visible and
+use separate storage for incompatible images.
 
-#### Automated builds
-
-A GitHub Actions workflow (`.github/workflows/devcontainer-build.yml`) will:
-
-* Build the container on each push to `main` (or via manual dispatch).
-* Push images to GitHub Container Registry (`ghcr.io`) tagged by repo and branch.
-* Generate `.devcontainer/prebuild/devcontainer.json` pointing to the latest pre-built image, so VS Code can open almost instantly.
-
-To disable automatic builds, remove or comment out the `on.push` section in that workflow file.
+Before relying on offline use, disable networking and restore the actual project
+lockfile into a fresh library. Check the exact renv version and load a required
+package in R. Start R again and repeat the checks to verify the cached links.
 
 #### Dotfiles
 

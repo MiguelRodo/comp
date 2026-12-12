@@ -1,0 +1,9 @@
+{
+  "features": {
+    "ghcr.io/miguelrodo/devcontainerfeatures/renv-cache:1.18.0": {
+      "version": "1.18.0",
+      "resolved": "ghcr.io/miguelrodo/devcontainerfeatures/renv-cache@sha256:6b07bcc6eeae97ef1ae51de5cec57b2674c47a6efa7ccd7fce1aeea75d1008ac",
+      "integrity": "sha256:6b07bcc6eeae97ef1ae51de5cec57b2674c47a6efa7ccd7fce1aeea75d1008ac"
+    }
+  }
+}
