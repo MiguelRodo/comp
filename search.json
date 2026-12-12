@@ -1,0 +1,37 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Start an R research project",
+    "section": "",
+    "text": "comp gives an R project a Dev Container configuration and a workspace for related repositories. You can adopt either part independently."
+  },
+  {
+    "objectID": "index.html#start-a-project",
+    "href": "index.html#start-a-project",
+    "title": "Start an R research project",
+    "section": "Start a project",
+    "text": "Start a project\nOpen comp on GitHub to review the template. To copy only its Dev Container configuration into a project with no existing .devcontainer directory, run this from the project root.\nsetupmjr repo devcontainer --repo MiguelRodo/comp@main\nIf you already have a configuration, compare the template and merge the settings you need. Keep local changes and review the resulting diff before committing."
+  },
+  {
+    "objectID": "index.html#open-the-container",
+    "href": "index.html#open-the-container",
+    "title": "Start an R research project",
+    "section": "Open the container",
+    "text": "Open the container\nReopen the folder in a Dev Container or create a Codespace. The template selects the production R and Bioconductor image and includes the Quarto and PDF extensions. The image provides renv-cache, so the template needs no separate feature installation.\nCheck the runtime in a terminal inside the container.\nRscript -e 'print(R.version.string); print(.libPaths())'\nsetupmjr --version"
+  },
+  {
+    "objectID": "index.html#restore-or-initialise",
+    "href": "index.html#restore-or-initialise",
+    "title": "Start an R research project",
+    "section": "Restore or initialise",
+    "text": "Restore or initialise\nFor an existing project, select the intended profile and check for its lock before restoring.\nRscript -e 'stopifnot(file.exists(renv::paths$lockfile(project = getwd())))' &&\n  renv-cache-restore --restore\nFor a new project, run renv-cache-init only when you want to create activation files and a lockfile. Review those files before committing. Opening the editor does not request package updates."
+  },
+  {
+    "objectID": "index.html#work-with-related-repositories",
+    "href": "index.html#work-with-related-repositories",
+    "title": "Start an R research project",
+    "section": "Work with related repositories",
+    "text": "Work with related repositories\nIn a full copy of comp, list related repositories in repos.list, one per line. Append @branch to select a branch. Use repos clone --help to check the destination and options before cloning. Open entire-project.code-workspace in VS Code and add the folders you want to edit together.\nSee setupmjr repository commands and cache persistence across rebuilds."
+  }
+]
