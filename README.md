@@ -62,8 +62,8 @@ This repo supports easy setup of a multi-repository workspace on Linux, macOS or
 
 Open the project in a Dev Container or Codespace. [The configuration](.devcontainer/devcontainer.json)
 selects the [production image](https://github.com/MiguelRodo/devcontainers/tree/main)
-`ghcr.io/miguelrodo/devcontainers-main:v1.18.0` with R 4.6.2, Bioconductor 3.24
-and [renv-cache 1.18.1](https://github.com/MiguelRodo/DevContainerFeatures/tree/7876524/src/renv-cache).
+`ghcr.io/miguelrodo/devcontainers-main@sha256:615ab3d212b00977847d3703068eb3187f97416113fc6a3a4f35df0420e939ff` with R 4.6.2, Bioconductor 3.24
+and [renv-cache 1.19.1](https://miguelrodo.github.io/DevContainerFeatures/features/renv-cache.html).
 The feature is already installed in the image. Opening or reconnecting leaves
 project package installation and updates under your control.
 
