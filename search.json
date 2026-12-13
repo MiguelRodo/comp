@@ -18,7 +18,7 @@
     "href": "index.html#open-the-container",
     "title": "Start an R research project",
     "section": "Open the container",
-    "text": "Open the container\nReopen the folder in a Dev Container or create a Codespace. The template pins the production R and Bioconductor image at v1.18.0 and includes the Quarto and PDF extensions. The image provides renv-cache 1.18.1. If you change the image tag in an existing project, rebuild the container. Keep only one copy of the feature.\nCheck the runtime in a terminal inside the container.\nRscript -e 'print(R.version.string); print(.libPaths())'\nsetupmjr --version"
+    "text": "Open the container\nReopen the folder in a Dev Container or create a Codespace. The template pins the production R and Bioconductor image at v1.19.0 with digest sha256:615ab3d212b00977847d3703068eb3187f97416113fc6a3a4f35df0420e939ff and includes the Quarto and PDF extensions. The image provides renv-cache 1.19.1. When upgrading, verify the release tag, update the pinned digest and rebuild. Restore the previous digest to roll back. Keep only one copy of the feature.\nCheck the runtime in a terminal inside the container.\nRscript -e 'print(R.version.string); print(.libPaths())'\nsetupmjr --version"
   },
   {
     "objectID": "index.html#use-the-r-console",
