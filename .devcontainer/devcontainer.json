@@ -1,10 +1,15 @@
 {
-  "image": "ghcr.io/miguelrodo/devcontainers-main:v1.2.1",
+  "image": "ghcr.io/miguelrodo/devcontainers-main:v1.19.0@sha256:615ab3d212b00977847d3703068eb3187f97416113fc6a3a4f35df0420e939ff",
   "customizations": {
     "vscode": {
       "extensions": [
+        "REditorSupport.r",
+        "REditorSupport.r-syntax",
+        "Posit.air-vscode",
         "quarto.quarto",
-        "mathematic.vscode-pdf"
+        "redhat.vscode-yaml",
+        "myriad-dreamin.tinymist",
+        "sumneko.lua"
       ]
     },
     "codespaces": {
